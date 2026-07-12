@@ -3,10 +3,10 @@ from datetime import datetime
 
 from Filters.EKF_test import EKFTest
 
-from Simulations.Extended_sysmdl import SystemModel
-from Simulations.utils import DataGen,Short_Traj_Split
-import Simulations.config as config
-from Simulations.Lorenz_Atractor.parameters import m1x_0, m2x_0, m, n,\
+from src.Simulations.Extended_sysmdl import SystemModel
+from src.Simulations.utils import DataGen,Short_Traj_Split
+import src.Simulations.config as config
+from src.Simulations.Lorenz_Atractor.parameters import m1x_0, m2x_0, m, n,\
 f, h, h_nonlinear, Q_structure, R_structure
 
 from Pipelines.Pipeline_EKF import Pipeline_EKF
