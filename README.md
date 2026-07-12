@@ -8,6 +8,55 @@ Support a batch of sequences being processed simultaneously, leading to dramatic
 
 [KalmanNet: Neural Network Aided Kalman Filtering for Partially Known Dynamics](https://arxiv.org/abs/2107.10043)
 
+## Getting started
+
+### Prerequisites
+
+* [Git](https://git-scm.com/)
+* [uv](https://docs.astral.sh/uv/) — the Python package/environment manager used by
+  this project. Install it with:
+
+```
+# Windows (PowerShell)
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+# macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+### 1. Clone the repository
+
+```
+git clone https://github.com/vpgautam/KalmanNet_TSP.git
+cd KalmanNet_TSP
+```
+
+### 2. Set up the environment
+
+`uv` reads `pyproject.toml` / `uv.lock` and creates an isolated virtual
+environment with the exact dependency versions (the correct Python version from
+`.python-version` is installed automatically if needed):
+
+```
+uv sync
+```
+
+This creates a `.venv/` folder. You can then run any command inside the
+environment with `uv run ...` (no need to manually activate `.venv`).
+
+### 3. (Optional) Download the dataset
+
+The large dataset is not bundled with the repo. See [Data](#data) below for how
+to fetch it. Small samples in `data/samples/` are already included.
+
+### 4. Run an experiment
+
+The main scripts live in `src/`. For example:
+
+```
+uv run python src/main_linear_canonical.py
+```
+
 ## Running code
 
 This branch simulates architecture #2 in our paper. There are main files simulating the linear and non-linear cases respectively.
@@ -15,16 +64,16 @@ This branch simulates architecture #2 in our paper. There are main files simulat
 * Linear case (canonical model or constant acceleration model)
 
 ```
-python3 main_linear_canonical.py
-python3 main_linear_CA.py
+uv run python src/main_linear_canonical.py
+uv run python src/main_linear_CA.py
 ```
 
 * Non-linear Lorenz Attractor case (Discrete-Time, decimation, or Non-linear observation function)
 
 ```
-python3 main_lor_DT.py
-python3 main_lor_decimation.py
-python3 main_lor_DT_NLobs.py
+uv run python src/main_lor_DT.py
+uv run python src/main_lor_decimation.py
+uv run python src/main_lor_DT_NLobs.py
 ```
 
 ## Parameter settings
