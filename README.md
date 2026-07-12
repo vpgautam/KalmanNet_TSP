@@ -41,4 +41,35 @@ Contain dataset size, training parameters and network settings.
 
 Set flags, paths, etc.
 
+## Data
+
+The large IMU/WiFi dataset (**IMUWiFine**, ~30.6 GB) is **not** stored in this
+repository. It is hosted on the Hugging Face Hub and downloaded on demand:
+
+* Dataset: [issai/IMUWiFine](https://huggingface.co/datasets/issai/IMUWiFine) (license: CC-BY-4.0)
+
+A few small sample files are committed under `data/samples/` so you can inspect
+the format without downloading the full dataset. Everything else in `data/` is
+git-ignored.
+
+### Downloading the data
+
+Requires the `huggingface_hub` package (a public dataset, so no login needed):
+
+```
+uv add huggingface_hub
+```
+
+Use the helper script to fetch a split into `data/IMU_DATA/`:
+
+```
+# Smallest split, good for a first test
+python scripts/download_data.py --split val
+
+# Other options: training | test | raw | all (~30 GB)
+python scripts/download_data.py --split training
+```
+
+Downloads are resumable and hash-verified. See `scripts/download_data.py` for details.
+
 

@@ -1,0 +1,32 @@
+# Python virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# uv
+.python-version
+
+# Trained model weights (can be large)
+*.pt
+!Simulations/**/data/*.pt
+
+# Large datasets: downloaded from Hugging Face, never committed to Git.
+# Keep only the small hand-picked samples under data/samples/.
+data/*
+!data/samples/
+
+# Hugging Face cache
+.cache/huggingface/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+*.swp
